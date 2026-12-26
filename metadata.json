@@ -1,0 +1,6 @@
+{
+  "name": "Gym Pilot by MuKka",
+  "description": "Offline-first Android workout companion for a 3-day split with superset rest timers, cardio breaks, weekly plank progression, and personal progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

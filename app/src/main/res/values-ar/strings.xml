@@ -1,0 +1,129 @@
+<resources>
+    <string name="app_name">Gym Pilot by MuKka</string>
+    <string name="app_tagline">رفيق التمرين الشخصي دون إنترنت</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_days">الأيام</string>
+    <string name="nav_history">التقدم</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Safety Disclaimer -->
+    <string name="safety_note">حافظ على الأداء السليم واختر وزناً مناسباً.</string>
+    <string name="personal_records_label">سجلات تدريب شخصية — ليست نصيحة طبية.</string>
+
+    <!-- Home -->
+    <string name="home_continue_workout">متابعة التمرين</string>
+    <string name="home_start_suggested">ابدأ اليوم المقترح</string>
+    <string name="home_suggested_next">المقترح التالي: %1$s</string>
+    <string name="home_last_completed">آخر يوم مكتمل</string>
+    <string name="home_no_workouts_yet">لا توجد تمارين مكتملة بعد</string>
+    <string name="home_no_workouts_tip">اختر أي يوم تمرين للبدء في تسجيل الأوزان والسوبرسيت.</string>
+    <string name="home_choose_any_day">اختر أي يوم</string>
+    <string name="home_recent_history">آخر تمرين</string>
+    <string name="home_body_progress">تقدم الجسم</string>
+    <string name="home_open_details">عرض التفاصيل</string>
+    <string name="home_plank_target_chip">بلانك الأسبوع %1$d: %2$dث</string>
+
+    <!-- Choose Day -->
+    <string name="days_title">اختر يوم التمرين</string>
+    <string name="days_subtitle">اتبع الدورة الثلاثية أو اختر أي يوم بحرية.</string>
+    <string name="days_exercises_count">%1$d تمارين</string>
+    <string name="days_groups_count">%1$d مجموعات</string>
+    <string name="days_last_done">آخر تمرين: %1$s</string>
+    <string name="days_never_done">لم يسجل بعد</string>
+    <string name="days_in_progress">قيد التنفيذ</string>
+    <string name="days_completed">مكتمل</string>
+
+    <!-- Day Overview -->
+    <string name="day_overview_edit_groups">تعديل المجموعات</string>
+    <string name="day_overview_done_editing">إنهاء التعديل</string>
+    <string name="day_overview_progress">%1$d / %2$d مجموعات • %3$d جولات مسجلة</string>
+    <string name="day_overview_superset">سوبرسيت</string>
+    <string name="day_overview_standalone">منفرد</string>
+    <string name="day_overview_finish_day">إنهاء اليوم واختبار البلانك</string>
+    <string name="day_overview_reset_groups">استعادة المجموعات الافتراضية</string>
+    <string name="day_overview_add_group">إضافة مجموعة منفردة</string>
+    <string name="day_overview_start_rest">الراحة والكارديو</string>
+
+    <!-- Exercise Detail -->
+    <string name="exercise_target_muscles">العضلات المستهدفة</string>
+    <string name="exercise_male_anatomy_title">خريطة العضلات</string>
+    <string name="exercise_anatomy_front">أمامي</string>
+    <string name="exercise_anatomy_back">خلفي</string>
+    <string name="exercise_explanation">الشرح والملاحظات</string>
+    <string name="exercise_edit_info">تعديل التمرين</string>
+    <string name="exercise_sets_header">الجولات (%1$d × %2$d افتراضي)</string>
+    <string name="exercise_add_set">إضافة جولة</string>
+    <string name="exercise_set_label">جولة %1$d</string>
+    <string name="exercise_reps_label">التكرارات</string>
+    <string name="exercise_weight_label">الوزن</string>
+    <string name="exercise_note_hint">ملاحظة اختيارية</string>
+    <string name="exercise_complete_btn">إكمال التمرين</string>
+    <string name="exercise_next_btn">التمرين التالي</string>
+    <string name="exercise_prefill_hint">تم التعبئة من آخر جلسة (%1$s)</string>
+
+    <!-- Superset Rest & Cardio -->
+    <string name="rest_title">اكتمل السوبرسيت</string>
+    <string name="rest_timer_label">مؤقت راحة 90 ثانية</string>
+    <string name="rest_recorded_weights">الأوزان المسجلة</string>
+    <string name="rest_pause">إيقاف مؤقت</string>
+    <string name="rest_resume">استئناف</string>
+    <string name="rest_reset">إعادة ضبط</string>
+    <string name="rest_skip">تخطي الراحة</string>
+    <string name="rest_done_alert">انتهت الراحة! استعد للمجموعة التالية.</string>
+    <string name="cardio_title">استراحة كارديو بين المجموعات</string>
+    <string name="cardio_treadmill_default">جهاز المشي — 3 دقائق على سرعة 7</string>
+    <string name="cardio_jumping_jacks">قفز الفتح والضم</string>
+    <string name="cardio_high_knees">رفع الركبتين</string>
+    <string name="cardio_custom">نشاط مخصص</string>
+    <string name="cardio_record_continue">تسجيل الكارديو والمتابعة</string>
+    <string name="cardio_skip">تخطي الكارديو</string>
+
+    <!-- Plank Gate & Summary -->
+    <string name="plank_title">ختام البلانك الأسبوعي</string>
+    <string name="plank_gate_explain">أكمل عداد البلانك لإتمام وتسجيل تمرين اليوم.</string>
+    <string name="plank_week_target">هدف الأسبوع %1$d: %2$d ثانية</string>
+    <string name="plank_formula_hint">يزيد 10 ثوانٍ كل أسبوع (الأسبوع 1 = 20 ثانية).</string>
+    <string name="plank_start">ابدأ البلانك</string>
+    <string name="plank_cancel_restart">إعادة البدء</string>
+    <string name="plank_complete_banner">اكتمل البلانك! تم تسجيل التمرين.</string>
+    <string name="summary_title">ملخص التمرين</string>
+    <string name="summary_duration">المدة</string>
+    <string name="summary_groups">المجموعات</string>
+    <string name="summary_plank">البلانك</string>
+    <string name="summary_cardio">فترات الكارديو</string>
+    <string name="summary_notes">ملاحظات الجلسة</string>
+    <string name="summary_back_home">إنهاء والعودة للرئيسية</string>
+
+    <!-- History & Progress -->
+    <string name="history_title">السجل والتقدم</string>
+    <string name="history_filter_all_days">كل الأيام</string>
+    <string name="history_filter_all_muscles">كل العضلات</string>
+    <string name="history_tab_timeline">الجلسات</string>
+    <string name="history_tab_exercises">تطور التمرين</string>
+    <string name="history_tab_muscles">المجموعات العضلية</string>
+    <string name="history_empty">لا توجد جلسات مكتملة تطابق الفلتر.</string>
+    <string name="history_export_json">تصدير JSON</string>
+    <string name="history_import_json">استيراد JSON</string>
+    <string name="history_delete_undo">تم حذف الجلسة</string>
+    <string name="action_undo">تراجع</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_units">وحدة الوزن</string>
+    <string name="settings_alerts">تنبيهات المؤقت</string>
+    <string name="settings_sound">صوت الانتهاء</string>
+    <string name="settings_vibration">الاهتزاز واللمس</string>
+    <string name="settings_notifications">إشعارات المؤقت</string>
+    <string name="settings_plank_week">أسبوع البلانك</string>
+    <string name="settings_accessibility">تباين عالٍ للحدود</string>
+    <string name="settings_language">لغة الواجهة</string>
+    <string name="settings_backup">النسخ الاحتياطي والاستعادة (JSON)</string>
+    <string name="settings_edit_exercises">تعديل التمارين والشروحات</string>
+    <string name="settings_notification_channel_name">مؤقتات التمرين</string>
+    <string name="settings_notification_channel_desc">تنبيهات عند انتهاء مؤقت الراحة أو البلانك.</string>
+</resources>

@@ -1,0 +1,129 @@
+<resources>
+    <string name="app_name">Gym Pilot by MuKka</string>
+    <string name="app_tagline">Offline Personal Workout Guide</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_days">Days</string>
+    <string name="nav_history">Progress</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Safety Disclaimer -->
+    <string name="safety_note">Use safe form and choose a suitable weight.</string>
+    <string name="personal_records_label">Personal training records — not medical advice.</string>
+
+    <!-- Home -->
+    <string name="home_continue_workout">Continue Workout</string>
+    <string name="home_start_suggested">Start Suggested Day</string>
+    <string name="home_suggested_next">Suggested next: %1$s</string>
+    <string name="home_last_completed">Most recently completed</string>
+    <string name="home_no_workouts_yet">No completed workouts yet</string>
+    <string name="home_no_workouts_tip">Pick any workout day below to start logging your weights and supersets.</string>
+    <string name="home_choose_any_day">Choose Any Day</string>
+    <string name="home_recent_history">Recent Workout</string>
+    <string name="home_body_progress">Body Progress</string>
+    <string name="home_open_details">View details</string>
+    <string name="home_plank_target_chip">Week %1$d Plank: %2$ds</string>
+
+    <!-- Choose Day -->
+    <string name="days_title">Choose a Workout Day</string>
+    <string name="days_subtitle">Follow the 3-day rotation or start any day freely.</string>
+    <string name="days_exercises_count">%1$d exercises</string>
+    <string name="days_groups_count">%1$d groups</string>
+    <string name="days_last_done">Last done: %1$s</string>
+    <string name="days_never_done">Not logged yet</string>
+    <string name="days_in_progress">In Progress</string>
+    <string name="days_completed">Completed</string>
+
+    <!-- Day Overview -->
+    <string name="day_overview_edit_groups">Edit Groups</string>
+    <string name="day_overview_done_editing">Done Editing</string>
+    <string name="day_overview_progress">%1$d / %2$d groups • %3$d sets logged</string>
+    <string name="day_overview_superset">Superset</string>
+    <string name="day_overview_standalone">Standalone</string>
+    <string name="day_overview_finish_day">Finish Day &amp; Plank Gate</string>
+    <string name="day_overview_reset_groups">Reset Default Groups</string>
+    <string name="day_overview_add_group">Add Standalone Group</string>
+    <string name="day_overview_start_rest">Rest &amp; Cardio</string>
+
+    <!-- Exercise Detail -->
+    <string name="exercise_target_muscles">Target Muscles</string>
+    <string name="exercise_male_anatomy_title">Male Muscle Map</string>
+    <string name="exercise_anatomy_front">Front</string>
+    <string name="exercise_anatomy_back">Back</string>
+    <string name="exercise_explanation">Form &amp; Notes</string>
+    <string name="exercise_edit_info">Edit Exercise</string>
+    <string name="exercise_sets_header">Sets (%1$d × %2$d default)</string>
+    <string name="exercise_add_set">Add Set</string>
+    <string name="exercise_set_label">Set %1$d</string>
+    <string name="exercise_reps_label">Reps</string>
+    <string name="exercise_weight_label">Weight</string>
+    <string name="exercise_note_hint">Optional set note</string>
+    <string name="exercise_complete_btn">Complete Exercise</string>
+    <string name="exercise_next_btn">Next Exercise</string>
+    <string name="exercise_prefill_hint">Prefilled from last session (%1$s)</string>
+
+    <!-- Superset Rest & Cardio -->
+    <string name="rest_title">Superset Round Complete</string>
+    <string name="rest_timer_label">120s Rest Timer</string>
+    <string name="rest_recorded_weights">Recorded Weights</string>
+    <string name="rest_pause">Pause</string>
+    <string name="rest_resume">Resume</string>
+    <string name="rest_reset">Reset</string>
+    <string name="rest_skip">Skip Rest</string>
+    <string name="rest_done_alert">Rest Complete! Ready for your next round.</string>
+    <string name="cardio_title">Cardio Break Between Supersets</string>
+    <string name="cardio_treadmill_default">Treadmill — 3 min @ Speed 7</string>
+    <string name="cardio_jumping_jacks">Jumping Jacks</string>
+    <string name="cardio_high_knees">High Knees</string>
+    <string name="cardio_custom">Custom Activity</string>
+    <string name="cardio_record_continue">Log Cardio &amp; Continue</string>
+    <string name="cardio_skip">Skip Cardio</string>
+
+    <!-- Plank Gate & Summary -->
+    <string name="plank_title">Finisher: Abs &amp; Plank</string>
+    <string name="plank_gate_explain">Complete the progressive plank hold and Abdominal Exercise to finish your workout.</string>
+    <string name="plank_week_target">Week %1$d Target: %2$d seconds</string>
+    <string name="plank_formula_hint">Progresses +10s every week (Week 1 = 30s).</string>
+    <string name="plank_start">Start Plank</string>
+    <string name="plank_cancel_restart">Restart</string>
+    <string name="plank_complete_banner">Plank Complete! Logged.</string>
+    <string name="summary_title">Workout Summary</string>
+    <string name="summary_duration">Duration</string>
+    <string name="summary_groups">Groups</string>
+    <string name="summary_plank">Plank</string>
+    <string name="summary_cardio">Cardio Breaks</string>
+    <string name="summary_notes">Session Notes</string>
+    <string name="summary_back_home">Done &amp; Return Home</string>
+
+    <!-- History & Progress -->
+    <string name="history_title">History &amp; Progress</string>
+    <string name="history_filter_all_days">All Days</string>
+    <string name="history_filter_all_muscles">All Muscles</string>
+    <string name="history_tab_timeline">Sessions</string>
+    <string name="history_tab_exercises">Exercise Trend</string>
+    <string name="history_tab_muscles">Muscle Groups</string>
+    <string name="history_empty">No completed sessions match your filters.</string>
+    <string name="history_export_json">Export JSON</string>
+    <string name="history_import_json">Import JSON</string>
+    <string name="history_delete_undo">Session deleted</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_units">Weight Unit</string>
+    <string name="settings_alerts">Timer Alerts</string>
+    <string name="settings_sound">Completion Sound</string>
+    <string name="settings_vibration">Vibration &amp; Haptics</string>
+    <string name="settings_notifications">Timer Notifications</string>
+    <string name="settings_plank_week">Plank Progression Week</string>
+    <string name="settings_accessibility">High-Contrast Outlines</string>
+    <string name="settings_language">Interface Language</string>
+    <string name="settings_backup">Backup &amp; Restore (JSON)</string>
+    <string name="settings_edit_exercises">Edit Exercises &amp; Explanations</string>
+    <string name="settings_notification_channel_name">Workout Timers</string>
+    <string name="settings_notification_channel_desc">Alerts when rest or plank timers reach zero.</string>
+</resources>

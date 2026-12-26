@@ -1,0 +1,46 @@
+{
+  "project": "Gym Pilot by Muck",
+  "imagePolicy": "lossless crops only; source images preserved",
+  "styleReference": "style/style_reference_original.png",
+  "days": {
+    "day1": {
+      "title": "Chest & Back",
+      "source": "source_collages/day1_original.png",
+      "suggestedGroups": [[1, 2], [3, 4], [5, 6]],
+      "assets": [
+        {"order": 1, "name": "Pec Deck / Rear Delt", "file": "day1/01_pec_deck_rear_delt.png"},
+        {"order": 2, "name": "Seated Cable Row", "file": "day1/02_seated_cable_row.png"},
+        {"order": 3, "name": "Incline Chest Press", "file": "day1/03_incline_chest_press.png"},
+        {"order": 4, "name": "Lat Pulldown", "file": "day1/04_lat_pulldown.png"},
+        {"order": 5, "name": "Seated Chest Press", "file": "day1/05_seated_chest_press.png"},
+        {"order": 6, "name": "Multi-Hip Machine", "file": "day1/06_multi_hip_machine.png"}
+      ]
+    },
+    "day2": {
+      "title": "Full Arms",
+      "source": "source_collages/day2_original.png",
+      "suggestedGroups": [[1, 2], [3, 4], [5, 6], [7]],
+      "assets": [
+        {"order": 1, "name": "Cable Lateral Raise", "file": "day2/01_cable_lateral_raise.png"},
+        {"order": 2, "name": "Chest Press Machine", "file": "day2/02_chest_press_machine.png"},
+        {"order": 3, "name": "Biceps Curl Machine", "file": "day2/03_biceps_curl_machine.png"},
+        {"order": 4, "name": "Triceps Pushdown", "file": "day2/04_triceps_pushdown.png"},
+        {"order": 5, "name": "Utility Bench", "file": "day2/05_utility_bench.png"},
+        {"order": 6, "name": "Cable Chest Fly", "file": "day2/06_cable_chest_fly.png"},
+        {"order": 7, "name": "Seated Shoulder Press (reference)", "file": "day2/07_seated_shoulder_press.png"}
+      ]
+    },
+    "day3": {
+      "title": "Full Legs",
+      "source": "source_collages/day3_original.png",
+      "suggestedGroups": [[1, 2], [3, 4], [5]],
+      "assets": [
+        {"order": 1, "name": "Leg Extension", "file": "day3/01_leg_extension.png"},
+        {"order": 2, "name": "Leg Press", "file": "day3/02_leg_press.png"},
+        {"order": 3, "name": "Seated Leg Curl", "file": "day3/03_seated_leg_curl.png"},
+        {"order": 4, "name": "Hip Abductor / Adductor", "file": "day3/04_hip_abductor_adductor.png"},
+        {"order": 5, "name": "Seated Calf Raise", "file": "day3/05_seated_calf_raise.png"}
+      ]
+    }
+  }
+}
