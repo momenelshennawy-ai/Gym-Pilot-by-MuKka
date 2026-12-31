@@ -50,6 +50,7 @@ class GymPilotRepository(
             dao.insertExercises(GymPilotSeedData.exercises)
             dao.insertGroups(GymPilotSeedData.allDefaultGroups)
             prefs.setDefaultSets3Migrated(true)
+            prefs.setHipAbductor6SetsMigrated(true)
             return
         }
 
@@ -73,6 +74,58 @@ class GymPilotRepository(
                 dao.updateExercise(ex.copy(defaultSets = 3))
             }
             prefs.setDefaultSets3Migrated(true)
+        }
+
+        // One-time migration: Hip Abductor / Adductor (day3_04) updated from 3 -> 6 sets
+        // (Sets 1-3: OPEN, Sets 4-6: CLOSE). Existing completed history is NEVER mutated;
+        // active in-progress sessions with < 6 sets receive the missing sets with preserved logs.
+        if (!prefs.isHipAbductor6SetsMigrated()) {
+            currentExercises[GymPilotSeedData.ID_DAY3_HIP_ABDUCTOR_ADDUCTOR]?.let { hip ->
+                if (!hip.isArchived && hip.defaultSets < 6) {
+                    dao.updateExercise(
+                        hip.copy(
+                            defaultSets = 6,
+                            explanation = "Sit upright against the backrest. Sets 1–3: OPEN (abductors outward). Sets 4–6: CLOSE (adductors inward) with steady breathing."
+                        )
+                    )
+                }
+                val activeSessions = dao.getAllSessionsOnce().filter { it.completedAt == null }
+                val defaultUnit = prefs.getSettingsOnce().defaultUnit
+                activeSessions.forEach { activeSession ->
+                    val existingHipSets = dao.getSetLogsForSessionExercise(activeSession.id, hip.id)
+                    if (existingHipSets.isNotEmpty()) {
+                        existingHipSets.forEach { s ->
+                            val label = GymPilotSeedData.defaultSetLabel(hip.id, s.setNumber)
+                            if (s.setLabel != label && label.isNotEmpty()) {
+                                dao.insertSetLog(s.copy(setLabel = label))
+                            }
+                        }
+                        if (existingHipSets.size < 6) {
+                            val byNum = existingHipSets.associateBy { it.setNumber }
+                            val template = existingHipSets.lastOrNull()
+                            val missing = (1..6).filter { it !in byNum }.map { num ->
+                                SetLogEntity(
+                                    id = "${activeSession.id}_${hip.id}_$num",
+                                    sessionId = activeSession.id,
+                                    exerciseId = hip.id,
+                                    setNumber = num,
+                                    reps = template?.reps ?: hip.defaultReps,
+                                    weight = if (num <= 3) (template?.weight ?: 0.0) else 0.0,
+                                    unit = template?.unit ?: defaultUnit,
+                                    completed = false,
+                                    note = "",
+                                    status = SetLogEntity.STATUS_PENDING,
+                                    setLabel = GymPilotSeedData.defaultSetLabel(hip.id, num)
+                                )
+                            }
+                            if (missing.isNotEmpty()) {
+                                dao.insertSetLogs(missing)
+                            }
+                        }
+                    }
+                }
+            }
+            prefs.setHipAbductor6SetsMigrated(true)
         }
 
         // Ensure Wrist & Forearm minimalLabelMode flag is preserved
@@ -234,7 +287,11 @@ class GymPilotRepository(
         val targetSetCount = exercise.defaultSets.coerceAtLeast(1)
         val generated = (1..targetSetCount).map { setNum ->
             val prior = priorSetsForLastSession.firstOrNull { it.setNumber == setNum }
-                ?: priorSetsForLastSession.lastOrNull()
+                ?: if (exercise.id == GymPilotSeedData.ID_DAY3_HIP_ABDUCTOR_ADDUCTOR && setNum > 3) {
+                    null // Keep CLOSE sets independent unless previously logged
+                } else {
+                    priorSetsForLastSession.lastOrNull()
+                }
             SetLogEntity(
                 id = "${sessionId}_${exercise.id}_$setNum",
                 sessionId = sessionId,
@@ -245,42 +302,26 @@ class GymPilotRepository(
                 unit = prior?.unit ?: defaultUnit,
                 completed = false,
                 note = "",
-                status = SetLogEntity.STATUS_PENDING
+                status = SetLogEntity.STATUS_PENDING,
+                setLabel = GymPilotSeedData.defaultSetLabel(exercise.id, setNum)
             )
         }
         dao.insertSetLogs(generated)
         return generated to lastPriorTimestamp
     }
 
+    /**
+     * Ensures each exercise in a superset has its own set rows initialized.
+     * Preserves independent defaultCounts (e.g., Seated Leg Curl = 3 sets while Hip Abductor / Adductor = 6 sets)
+     * so pairing an asymmetric exercise never inflates or truncates its partner.
+     */
     suspend fun ensureSupersetRounds(
         sessionId: String,
         exercises: List<ExerciseEntity>,
         defaultUnit: String
     ) {
-        val counts = exercises.map { ex ->
-            ensureSetsForSessionExercise(sessionId, ex, defaultUnit).first.size
-        }
-        val maxRounds = (counts.maxOrNull() ?: 3).coerceAtLeast(1)
         exercises.forEach { ex ->
-            val current = dao.getSetLogsForSessionExercise(sessionId, ex.id).toMutableList()
-            while (current.size < maxRounds) {
-                val nextNum = (current.maxOfOrNull { it.setNumber } ?: 0) + 1
-                val prev = current.lastOrNull()
-                val newSet = SetLogEntity(
-                    id = "${sessionId}_${ex.id}_$nextNum",
-                    sessionId = sessionId,
-                    exerciseId = ex.id,
-                    setNumber = nextNum,
-                    reps = prev?.reps ?: ex.defaultReps,
-                    weight = prev?.weight ?: 0.0,
-                    unit = prev?.unit ?: defaultUnit,
-                    completed = false,
-                    note = "",
-                    status = SetLogEntity.STATUS_PENDING
-                )
-                dao.insertSetLog(newSet)
-                current += newSet
-            }
+            ensureSetsForSessionExercise(sessionId, ex, defaultUnit)
         }
     }
 
@@ -306,14 +347,19 @@ class GymPilotRepository(
         val allSets = dao.getSetLogsForSessionExercise(sessionId, exerciseId)
         val nextSet = allSets.firstOrNull { it.setNumber == currentSet.setNumber + 1 } ?: return
         if (!nextSet.completed && nextSet.weight == 0.0 && currentSet.weight > 0.0) {
-            dao.insertSetLog(
-                nextSet.copy(
-                    weight = currentSet.weight,
-                    reps = currentSet.reps,
-                    unit = currentSet.unit,
-                    updatedAt = System.currentTimeMillis()
+            // Do not auto-copy OPEN (set 3) weight across the OPEN->CLOSE boundary into set 4 unless user enters it
+            val crossesOpenClose = currentSet.exerciseId == GymPilotSeedData.ID_DAY3_HIP_ABDUCTOR_ADDUCTOR &&
+                currentSet.setNumber == 3 && nextSet.setNumber == 4
+            if (!crossesOpenClose) {
+                dao.insertSetLog(
+                    nextSet.copy(
+                        weight = currentSet.weight,
+                        reps = currentSet.reps,
+                        unit = currentSet.unit,
+                        updatedAt = System.currentTimeMillis()
+                    )
                 )
-            )
+            }
         }
     }
 
@@ -335,7 +381,8 @@ class GymPilotRepository(
             unit = last?.unit ?: defaultUnit,
             completed = false,
             note = "",
-            status = SetLogEntity.STATUS_PENDING
+            status = SetLogEntity.STATUS_PENDING,
+            setLabel = GymPilotSeedData.defaultSetLabel(exercise.id, nextNum)
         )
         dao.insertSetLog(newSet)
     }
@@ -356,9 +403,11 @@ class GymPilotRepository(
         exercises: List<ExerciseEntity>
     ) {
         val setsPerEx = exercises.map { dao.getSetLogsForSessionExercise(sessionId, it.id) }
-        val minCount = setsPerEx.minOfOrNull { it.size } ?: 0
-        if (minCount <= 1) return
-        setsPerEx.forEach { list ->
+        val maxCount = setsPerEx.maxOfOrNull { it.size } ?: 0
+        if (maxCount <= 1) return
+        // Trim only the exercise(s) at the max set count so symmetric supersets stay balanced
+        // and asymmetric supersets (e.g., 3-set + 6-set) don't unexpectedly drop shorter-side sets.
+        setsPerEx.filter { it.size == maxCount }.forEach { list ->
             list.lastOrNull()?.let { dao.deleteSetLogById(it.id) }
         }
     }
@@ -478,7 +527,7 @@ class GymPilotRepository(
 
     suspend fun exportBackupJson(): String {
         val payload = GymPilotBackupPayload(
-            schemaVersion = 3,
+            schemaVersion = 4,
             appName = "Gym Pilot by MuKka",
             exportedAt = System.currentTimeMillis(),
             days = dao.getAllDaysOnce(),

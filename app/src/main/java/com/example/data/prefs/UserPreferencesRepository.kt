@@ -64,6 +64,7 @@ class UserPreferencesRepository(private val context: Context) {
         val BETWEEN_SET_PLANK = intPreferencesKey("between_set_plank_seconds")
         val LANGUAGE_CODE = stringPreferencesKey("language_code")
         val DEFAULT_SETS_3_MIGRATED = booleanPreferencesKey("default_sets_3_migrated_v1")
+        val HIP_ABDUCTOR_6_SETS_MIGRATED = booleanPreferencesKey("hip_abductor_6_sets_migrated_v1")
     }
 
     val settingsFlow: Flow<UserSettings> = context.gymPilotDataStore.data.map { prefs ->
@@ -96,6 +97,13 @@ class UserPreferencesRepository(private val context: Context) {
 
     suspend fun setDefaultSets3Migrated(migrated: Boolean = true) {
         context.gymPilotDataStore.edit { it[Keys.DEFAULT_SETS_3_MIGRATED] = migrated }
+    }
+
+    suspend fun isHipAbductor6SetsMigrated(): Boolean =
+        context.gymPilotDataStore.data.first()[Keys.HIP_ABDUCTOR_6_SETS_MIGRATED] ?: false
+
+    suspend fun setHipAbductor6SetsMigrated(migrated: Boolean = true) {
+        context.gymPilotDataStore.edit { it[Keys.HIP_ABDUCTOR_6_SETS_MIGRATED] = migrated }
     }
 
     suspend fun setDefaultUnit(unit: String) {

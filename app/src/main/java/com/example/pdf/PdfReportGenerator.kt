@@ -177,7 +177,8 @@ object PdfReportGenerator {
             val statusP = textPaint(8.5f, COLOR_LIME, bold = true).apply { textAlign = Paint.Align.RIGHT }
             logs.forEach { set ->
                 val restTxt = set.restDurationSeconds?.let { " | Rest ${it}s" } ?: ""
-                val line = "Set ${set.setNumber} [${set.setTypeShortLabel}]: ${formatWeight(set.weight, set.unit)} x ${set.reps}$restTxt"
+                val phasePrefix = set.effectiveSetLabel.takeIf { it.isNotBlank() }?.let { "$it • " }.orEmpty()
+                val line = "Set ${set.setNumber} [$phasePrefix${set.setTypeShortLabel}]: ${formatWeight(set.weight, set.unit)} x ${set.reps}$restTxt"
                 canvas.drawText(line, MARGIN + 16f, rowY, bodyP)
                 val statusLabel = when {
                     set.completed -> "DONE (${AnalyticsEngine.formatVolume(set.weight * set.reps, set.unit)})"

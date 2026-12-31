@@ -566,9 +566,11 @@ private fun GymPilotApp(viewModel: GymPilotViewModel) {
                                         uiState = uiState,
                                         onBack = { navController.popBackStack() },
                                         onOpenExercise = { exId ->
+                                            viewModel.resetBetweenSetPlank()
                                             navController.navigate(Routes.exerciseDetail(sessionId, exId))
                                         },
                                         onOpenSuperset = { groupId, initialSlot ->
+                                            viewModel.resetBetweenSetPlank()
                                             navController.navigate(Routes.superset(sessionId, groupId, initialSlot))
                                         },
                                         onOpenRestCardio = { groupId ->
@@ -712,6 +714,17 @@ private fun GymPilotApp(viewModel: GymPilotViewModel) {
                                             viewModel.resetBetweenSetPlank()
                                         },
                                         onAdjustBetweenSetPlankSeconds = viewModel::setBetweenSetPlankSeconds,
+                                        onRecordCardio = { afterSet, type, durationSec, speed, count, customText ->
+                                            viewModel.recordCardioEntry(
+                                                sessionId = sessionId,
+                                                afterGroupId = "${exerciseId}_set_$afterSet",
+                                                type = type,
+                                                durationSeconds = durationSec,
+                                                speed = speed,
+                                                count = count,
+                                                customText = customText
+                                            )
+                                        },
                                         onUpdateExercise = viewModel::updateExercise,
                                         onCompleteAndAdvance = {
                                             viewModel.completeExerciseAndCheckGroup(

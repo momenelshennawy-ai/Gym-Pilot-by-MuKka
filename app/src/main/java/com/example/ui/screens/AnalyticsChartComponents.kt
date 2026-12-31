@@ -661,8 +661,9 @@ private fun SessionSetBreakdownCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                val phasePrefix = set.effectiveSetLabel.takeIf { it.isNotBlank() }?.let { "$it · " }.orEmpty()
                 Text(
-                    text = "S${set.setNumber} [$typeTag]  ${formatWeight(set.weight, set.unit)} × ${set.reps}",
+                    text = "S${set.setNumber} [$phasePrefix$typeTag]  ${formatWeight(set.weight, set.unit)} × ${set.reps}",
                     style = MaterialTheme.typography.bodySmall,
                     color = if (set.completed) PureWhite else MutedSlate,
                     maxLines = 1,

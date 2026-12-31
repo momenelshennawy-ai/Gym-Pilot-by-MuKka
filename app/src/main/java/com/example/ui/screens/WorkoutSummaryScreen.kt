@@ -308,8 +308,9 @@ fun WorkoutSummaryScreen(
                                                 .padding(vertical = 2.dp),
                                             horizontalArrangement = Arrangement.SpaceBetween
                                         ) {
+                                            val labelSuffix = set.effectiveSetLabel.takeIf { it.isNotBlank() }?.let { " ($it)" }.orEmpty()
                                             Text(
-                                                text = "Set ${set.setNumber}: ${formatWeight(set.weight, set.unit)} × ${set.reps} reps",
+                                                text = "Set ${set.setNumber}$labelSuffix: ${formatWeight(set.weight, set.unit)} × ${set.reps} reps",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = PureWhite
                                             )

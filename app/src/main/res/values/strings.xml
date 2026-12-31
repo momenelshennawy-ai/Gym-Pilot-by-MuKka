@@ -72,7 +72,7 @@
     <string name="rest_reset">Reset</string>
     <string name="rest_skip">Skip Rest</string>
     <string name="rest_done_alert">Rest Complete! Ready for your next round.</string>
-    <string name="cardio_title">Cardio Break Between Supersets</string>
+    <string name="cardio_title">Cardio Break Between Sets</string>
     <string name="cardio_treadmill_default">Treadmill — 3 min @ Speed 7</string>
     <string name="cardio_jumping_jacks">Jumping Jacks</string>
     <string name="cardio_high_knees">High Knees</string>

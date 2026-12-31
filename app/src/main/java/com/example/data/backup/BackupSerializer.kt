@@ -15,7 +15,7 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
 @JsonClass(generateAdapter = true)
 data class GymPilotBackupPayload(
-    val schemaVersion: Int = 3,
+    val schemaVersion: Int = 4,
     val appName: String = "Gym Pilot by MuKka",
     val exportedAt: Long = System.currentTimeMillis(),
     val days: List<WorkoutDayEntity> = emptyList(),

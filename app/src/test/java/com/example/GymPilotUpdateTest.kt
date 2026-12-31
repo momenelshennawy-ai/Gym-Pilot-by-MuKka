@@ -21,6 +21,8 @@ import com.example.data.prefs.UserPreferencesRepository
 import com.example.data.prefs.UserSettings
 import com.example.data.repository.GymPilotRepository
 import com.example.pdf.PdfReportGenerator
+import com.example.ui.screens.SupersetFlowHelper
+import com.example.ui.screens.SupersetNextTransition
 import com.example.ui.screens.SupersetStep
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -102,9 +104,10 @@ class GymPilotUpdateTest {
         assertEquals("Abdominal Exercise", finisherAbs.name)
         assertEquals(3, finisherAbs.defaultSets)
 
-        // All active exercises default to 3 sets
+        // All active exercises default to 3 sets EXCEPT Hip Abductor / Adductor (day3_04) which defaults to 6 sets (3 OPEN + 3 CLOSE)
         GymPilotSeedData.exercises.filter { !it.isArchived }.forEach { ex ->
-            assertEquals("Expected 3 default sets for ${ex.id}", 3, ex.defaultSets)
+            val expected = if (ex.id == GymPilotSeedData.ID_DAY3_HIP_ABDUCTOR_ADDUCTOR) 6 else 3
+            assertEquals("Expected $expected default sets for ${ex.id}", expected, ex.defaultSets)
         }
     }
 
@@ -339,17 +342,17 @@ class GymPilotUpdateTest {
     }
 
     @Test
-    fun `superset between-round sequence strictly enforces A then B then Plank 40s then Cardio then Rest 120s`() {
+    fun `superset between-set sequence places Plank and Cardio between sets and Rest between rounds`() {
         assertEquals(
             listOf(
                 SupersetStep.MACHINE_A,
-                SupersetStep.MACHINE_B,
                 SupersetStep.PLANK_40S,
                 SupersetStep.CARDIO,
-                SupersetStep.REST_120S
+                SupersetStep.MACHINE_B
             ),
-            SupersetStep.exactBetweenRoundOrder
+            SupersetStep.exactBetweenSetOrder
         )
+        assertEquals(SupersetStep.REST_120S, SupersetStep.roundTransitionStep)
 
         val settings = UserSettings()
         assertEquals(40, settings.betweenSetPlankSeconds)

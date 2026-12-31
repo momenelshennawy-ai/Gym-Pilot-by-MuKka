@@ -101,6 +101,7 @@ fun ExerciseDetailScreen(
     onSkipBetweenSetPlank: (afterSetNumber: Int, durationSeconds: Int) -> Unit,
     onResetBetweenSetPlank: () -> Unit,
     onAdjustBetweenSetPlankSeconds: (Int) -> Unit,
+    onRecordCardio: (afterSetNumber: Int, type: String, durationSec: Int, speed: Double?, count: Int?, customText: String) -> Unit = { _, _, _, _, _, _ -> },
     onUpdateExercise: (ExerciseEntity) -> Unit,
     onCompleteAndAdvance: () -> Unit,
     onBack: () -> Unit
@@ -109,9 +110,13 @@ fun ExerciseDetailScreen(
     val sets = uiState.setLogsForSessionExercise(sessionId, exerciseId)
     var showEditDialog by remember { mutableStateOf(false) }
     var activeBetweenPlankAfterSet by remember { mutableIntStateOf(0) }
+    var showBetweenSetCardio by remember { mutableStateOf(false) }
 
     LaunchedEffect(sessionId, exerciseId) {
         onPrepareSets()
+        onResetBetweenSetPlank()
+        activeBetweenPlankAfterSet = 0
+        showBetweenSetCardio = false
     }
 
     if (exercise == null) {
@@ -275,42 +280,64 @@ fun ExerciseDetailScreen(
                     }
                 }
 
-                // 5. Dedicated Independent 40-Second Between-Set Plank Card (Mod 3)
+                // 5. Dedicated Between-Set Interval (Manual Plank + Cardio Break between individual sets)
                 item {
+                    val effectiveAfterSet = if (activeBetweenPlankAfterSet > 0) {
+                        activeBetweenPlankAfterSet
+                    } else {
+                        (sets.count { it.completed }).coerceAtLeast(1)
+                    }
                     val contextLabel = if (activeBetweenPlankAfterSet > 0) {
-                        "After Set $activeBetweenPlankAfterSet • ${exercise.name}"
+                        "After Set $activeBetweenPlankAfterSet • Before Set ${activeBetweenPlankAfterSet + 1}"
                     } else {
                         "Between Sets • ${exercise.name}"
                     }
-                    BetweenSetPlankCard(
-                        timer = betweenSetPlankTimer,
-                        defaultSeconds = uiState.settings.betweenSetPlankSeconds,
-                        contextLabel = contextLabel,
-                        onAdjustDuration = onAdjustBetweenSetPlankSeconds,
-                        onStart = {
-                            val afterNum = if (activeBetweenPlankAfterSet > 0) {
-                                activeBetweenPlankAfterSet
-                            } else {
-                                (sets.count { it.completed }).coerceAtLeast(1)
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        BetweenSetPlankCard(
+                            timer = betweenSetPlankTimer,
+                            defaultSeconds = uiState.settings.betweenSetPlankSeconds,
+                            contextLabel = contextLabel,
+                            headerLabel = "BETWEEN-SET PLANK",
+                            completedHeadline = "Plank Complete! Optional Cardio Below",
+                            continueLabel = "CONTINUE TO CARDIO",
+                            onAdjustDuration = onAdjustBetweenSetPlankSeconds,
+                            onStart = {
+                                onStartBetweenSetPlank(effectiveAfterSet, uiState.settings.betweenSetPlankSeconds)
+                            },
+                            onSkip = {
+                                onSkipBetweenSetPlank(effectiveAfterSet, uiState.settings.betweenSetPlankSeconds)
+                                showBetweenSetCardio = true
+                            },
+                            onDismiss = {
+                                onResetBetweenSetPlank()
+                                showBetweenSetCardio = true
                             }
-                            onStartBetweenSetPlank(afterNum, uiState.settings.betweenSetPlankSeconds)
-                        },
-                        onSkip = {
-                            val afterNum = if (activeBetweenPlankAfterSet > 0) {
-                                activeBetweenPlankAfterSet
-                            } else {
-                                (sets.count { it.completed }).coerceAtLeast(1)
-                            }
-                            onSkipBetweenSetPlank(afterNum, uiState.settings.betweenSetPlankSeconds)
-                        },
-                        onDismiss = {
-                            onResetBetweenSetPlank()
-                            activeBetweenPlankAfterSet = 0
+                        )
+
+                        if (showBetweenSetCardio) {
+                            IntermediateCardioCard(
+                                onRecordCardioAndContinue = { type, durationSec, speed, count, customText ->
+                                    onRecordCardio(effectiveAfterSet, type, durationSec, speed, count, customText)
+                                    showBetweenSetCardio = false
+                                    activeBetweenPlankAfterSet = 0
+                                },
+                                primaryButtonText = "LOG CARDIO & NEXT SET",
+                                skipButtonText = "SKIP CARDIO & NEXT SET"
+                            )
+                        } else {
+                            PilotOutlinedButton(
+                                text = "Add Cardio Break (After Set $effectiveAfterSet)",
+                                onClick = { showBetweenSetCardio = true },
+                                accentBorder = ChampagneGold.copy(alpha = 0.5f),
+                                contentColor = ChampagneGold,
+                                modifier = Modifier.fillMaxWidth(),
+                                testTag = "exercise_toggle_cardio_button"
+                            )
                         }
-                    )
+                    }
                 }
 
-                // 6. Sets Header + Prefill Badge (Default 3 sets)
+                // 6. Sets Header + Prefill Badge
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(
@@ -321,7 +348,7 @@ fun ExerciseDetailScreen(
                             Text(
                                 text = stringResource(
                                     R.string.exercise_sets_header,
-                                    exercise.defaultSets,
+                                    sets.size.coerceAtLeast(exercise.defaultSets),
                                     exercise.defaultReps
                                 ),
                                 style = MaterialTheme.typography.titleLarge,
@@ -359,7 +386,10 @@ fun ExerciseDetailScreen(
                         onUpdate = { updated ->
                             onSaveSet(updated)
                             if (updated.completed && !setLog.completed && setLog.setNumber < sets.size) {
+                                // Enter idle/ready between-set break — NEVER auto-start the Plank timer
+                                onResetBetweenSetPlank()
                                 activeBetweenPlankAfterSet = updated.setNumber
+                                showBetweenSetCardio = false
                             }
                         },
                         onDelete = { onRemoveSet(setLog.id) }
@@ -446,23 +476,39 @@ private fun SetLogRowCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(if (setLog.completed) ElectricLime else CharcoalInset)
-                    .border(
-                        1.dp,
-                        if (setLog.completed) ElectricLime else HairlineBorder,
-                        RoundedCornerShape(12.dp)
-                    ),
-                contentAlignment = Alignment.Center
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(
-                    text = "${setLog.setNumber}",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = if (setLog.completed) CharcoalBg else PureWhite
-                )
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (setLog.completed) ElectricLime else CharcoalInset)
+                        .border(
+                            1.dp,
+                            if (setLog.completed) ElectricLime else HairlineBorder,
+                            RoundedCornerShape(12.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "${setLog.setNumber}",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (setLog.completed) CharcoalBg else PureWhite
+                    )
+                }
+                val labelBadge = setLog.effectiveSetLabel
+                if (labelBadge.isNotBlank()) {
+                    val isOpen = labelBadge.equals("OPEN", ignoreCase = true)
+                    MusclePill(
+                        label = labelBadge,
+                        backgroundColor = if (isOpen) ElectricLimeDim else ChampagneGoldDim,
+                        textColor = if (isOpen) ElectricLime else ChampagneGold,
+                        borderColor = if (isOpen) ElectricLime.copy(alpha = 0.55f) else ChampagneGold.copy(alpha = 0.55f),
+                        modifier = Modifier.testTag("set_label_${setLog.setNumber}")
+                    )
+                }
             }
 
             OutlinedTextField(

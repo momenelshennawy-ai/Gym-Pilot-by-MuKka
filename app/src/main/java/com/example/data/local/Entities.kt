@@ -76,7 +76,8 @@ data class SetLogEntity(
     val updatedAt: Long = System.currentTimeMillis(),
     val status: String = if (completed) STATUS_COMPLETED else STATUS_PENDING,
     val setType: String = TYPE_WORKING,
-    val restDurationSeconds: Int? = null
+    val restDurationSeconds: Int? = null,
+    val setLabel: String = ""
 ) {
     companion object {
         const val STATUS_PENDING = "pending"
@@ -94,6 +95,8 @@ data class SetLogEntity(
     val isSkipped: Boolean get() = status == STATUS_SKIPPED
     val isWarmup: Boolean get() = setType == TYPE_WARMUP
     val volume: Double get() = if (completed) weight * reps else 0.0
+    val effectiveSetLabel: String
+        get() = setLabel.ifBlank { GymPilotSeedData.defaultSetLabel(exerciseId, setNumber) }
 
     val setTypeShortLabel: String
         get() = when (setType) {

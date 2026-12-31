@@ -16,9 +16,25 @@ object GymPilotSeedData {
     const val ID_DAY1_OLD_MULTI_HIP = "day1_06"
     const val ID_DAY1_SEATED_ROW = "day1_06_seated_row"
     const val ID_DAY2_WRIST_FOREARM = "day2_wrist_forearm"
+    const val ID_DAY3_HIP_ABDUCTOR_ADDUCTOR = "day3_04"
     const val ID_DAY3_SEATED_CALF = "day3_05"
     const val ID_DAY3_GLUTE_DRIVE = "day3_06_glute_drive"
     const val ID_FINISHER_ABS = "finisher_abs"
+
+    /**
+     * Returns the fixed directional label for exercises with distinct set halves.
+     * Hip Abductor / Adductor: Sets 1-3 = OPEN, Sets 4-6 = CLOSE.
+     */
+    fun defaultSetLabel(exerciseId: String, setNumber: Int): String =
+        if (exerciseId == ID_DAY3_HIP_ABDUCTOR_ADDUCTOR) {
+            when (setNumber) {
+                in 1..3 -> "OPEN"
+                in 4..6 -> "CLOSE"
+                else -> ""
+            }
+        } else {
+            ""
+        }
 
     val days: List<WorkoutDayEntity> = listOf(
         WorkoutDayEntity(
@@ -312,15 +328,15 @@ object GymPilotSeedData {
             isEditable = true
         ),
         ExerciseEntity(
-            id = "day3_04",
+            id = ID_DAY3_HIP_ABDUCTOR_ADDUCTOR,
             dayId = "day3",
             order = 4,
             name = "Hip Abductor / Adductor",
             imagePath = "gym_pilot_reference/day3/04_hip_abductor_adductor.png",
             targetMuscles = "Adductors, Abductors",
             muscleKeys = "hips,glutes",
-            explanation = "Sit upright against the backrest. Move smoothly outward for abductors or inward for adductors with steady breathing.",
-            defaultSets = 3,
+            explanation = "Sit upright against the backrest. Sets 1–3: OPEN (abductors outward). Sets 4–6: CLOSE (adductors inward) with steady breathing.",
+            defaultSets = 6,
             defaultReps = 10,
             isEditable = true
         ),

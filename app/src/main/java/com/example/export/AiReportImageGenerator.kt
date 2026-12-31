@@ -53,7 +53,8 @@ data class AiReportSetItem(
     val statusLabel: String,
     val isCompleted: Boolean,
     val isSkipped: Boolean,
-    val note: String
+    val note: String,
+    val setLabel: String = ""
 )
 
 data class AiReportExerciseItem(
@@ -267,7 +268,8 @@ object AiReportImageGenerator {
                     statusLabel = statusLabel,
                     isCompleted = log.completed,
                     isSkipped = log.isSkipped,
-                    note = log.note.trim()
+                    note = log.note.trim(),
+                    setLabel = log.effectiveSetLabel
                 )
             }
 
@@ -1027,7 +1029,8 @@ object AiReportImageGenerator {
                                 paints.insetFill
                             )
                         }
-                        canvas.drawText("#${s.setNumber}", colSetX, rowMidY, paints.bodyBold)
+                        val setTitle = if (s.setLabel.isNotBlank()) "#${s.setNumber} ${s.setLabel}" else "#${s.setNumber}"
+                        canvas.drawText(setTitle, colSetX, rowMidY, paints.bodyBold)
                         canvas.drawText(formatWeight(s.weight, s.unit), colWeightX, rowMidY, paints.setValue)
                         canvas.drawText("${s.reps}", colRepsX, rowMidY, paints.setValue)
                         val volStr = if (s.isCompleted) AnalyticsEngine.formatVolume(s.volume, s.unit) else "—"

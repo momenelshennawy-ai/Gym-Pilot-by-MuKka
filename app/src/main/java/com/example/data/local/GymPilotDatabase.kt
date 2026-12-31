@@ -18,7 +18,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         PlankEntryEntity::class,
         BetweenSetPlankEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class GymPilotDatabase : RoomDatabase() {
@@ -71,6 +71,16 @@ abstract class GymPilotDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Additive non-destructive migration v3 -> v4 adding optional setLabel (e.g., OPEN / CLOSE)
+         * while preserving every historical set row intact.
+         */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE set_logs ADD COLUMN setLabel TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
         fun getInstance(context: Context): GymPilotDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
@@ -78,7 +88,7 @@ abstract class GymPilotDatabase : RoomDatabase() {
                     GymPilotDatabase::class.java,
                     "gym_pilot_muck_v1.db"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                     .build()
                     .also { INSTANCE = it }
             }
